@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T63 VECTOR Infra — Fleet overview: regions, host load and traffic in one dashboard</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole infrastructure screen from ../, in Nocturne type; no grid on the app screen */
+  #stage{background:#0A0D12}
+  #stage .vi{position:absolute;left:0;top:0;--font:var(--f-text)}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}   /* visible from frame one, no fade at the loop seam */
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}   /* the hand stays readable in a phone-sized reel */
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}   /* the response lives in the UI, no ring on the cursor */
+</style>
+</head>
+<body>
+<div id="stage" data-title="T63 VECTOR Infra — Fleet overview" data-url="veraetogrex-portfolio.github.io/vector-infra/overview">
+  <section class="vi" aria-label="VECTOR Infra" data-assets="../assets/"></section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+const app = document.querySelector('.vi').vi;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const end = () => { const r = Stage.rect(document.querySelector('[data-chart] svg')); return [r.x + r.w + 8, r.y + r.h * .72]; };   // just right of 14:20 now, between the two line tags
+const OUT_IN = [1478, 300], OUT_END = [-64, 300];   // in from the right edge at the height of the Frankfurt card
+// three sections on the VECTOR grid: Compute at frame 88, Network at 300, Overview at 653; everything still from 732 (frame 749 = frame 0).
+// fra-web-03 is pointed at on frame 194, 14:20 is read on frame 406. Camera keys live in _reels/T63/reel.json.
+const F = f => f * 1000 / 60;
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0, 5 ms early
+    s.cursor.set(...OUT_IN);
+    // the hook (Codex T63-HOOK-01, owner 07.12.2026: «Навести на хост, потом меню»): from 0.7 s the hand finds the one amber host on the Frankfurt card, then takes it to Compute
+    await s.until(t0, F(42));
+    await s.move(at('[data-pip="fra-web-03"]', 3, 5), F(60) - F(42), { arc: .06, ease: s.ease.out });   // frame 60: fra-web-03 · CPU 72% over the pip
+    await s.until(t0, F(68));
+    await s.move(at('.vi-nav-b[data-go="compute"]', -10, 2), F(88) - F(68) - 70, { arc: .1 });
+    await s.click(null, { hold: 70 });                     // frame 88: Compute
+    // Compute, after Codex (07.12.2026): one gesture instead of a walk over the cells (owner: «со 2 по 4 секунда ты сделал полную хуйню»)
+    await s.move([330, 196], 380, { arc: .05 });          // off the sidebar while Compute settles: the button is measured in place
+    await s.move(at('[data-hot]', 4, 3), F(155) - F(88) - 30 - 380, { arc: 0 });   // to 70%+ by the matrix title, over no cell
+    await s.until(t0, F(159) - 70);
+    await s.click(null, { hold: 70 });                     // frame 159: 70%+ — 23 hosts step back, fra-web-03 stays amber
+    const cell = Stage.rect(document.querySelector('[data-host="fra-web-03"]'));
+    await s.move([cell.cx + 18, cell.y - 10], F(184) - F(159), { arc: 0 });   // through the gap between the header and the first row
+    await s.move([cell.cx + 18, cell.y + 6], F(194) - F(184), { arc: 0 });   // frame 194: into the cell's top right — CPU 72% · Memory 64% above the row, its table row lit
+    await s.until(t0, F(232));
+    await s.move([cell.cx + 18, cell.y - 12], 120, { arc: 0 });   // up out of the cell into the gap: no other host lights
+    await s.move(at('.vi-nav-b[data-go="network"]', -10, 2), F(300) - F(232) - 120 - 70, { arc: .04 });
+    await s.until(t0, F(300) - 70);
+    await s.click(null, { hold: 70 });                     // frame 300: Network
+    await s.move(at('.vi-traffic .vi-big', -40, 60), 600);   // above the plot while the lines draw
+    await s.until(t0, F(372));
+    const [ex, ey] = end();
+    await s.move([ex - 170, ey], 120, { arc: 0 });          // into the chart at 10:20 …
+    await s.move([ex, ey], F(406) - F(372) - 120, { arc: 0, ease: s.ease.out });   // … and along the lines to 14:20 now on frame 406
+    await s.until(t0, F(424));
+    // back along both lines into the night low, the camera follows (owner 07.12.2026: «с 7 по 10 ничего не происходит»)
+    const [ix] = at('[data-chart] svg'), pw = Stage.rect(document.querySelector('[data-chart] svg')).w;
+    await s.move([ix - pw / 2 + pw * 36 / 72, ey], F(500) - F(424), { arc: 0 });   // 02:20, the lowest traffic of the day
+    await s.move([ix - pw / 2 + pw * 8 / 72, ey], F(566) - F(500), { arc: 0, ease: s.ease.linear });   // on to 17:00 yesterday: the whole day read, the camera still follows (Codex polish: a shorter way to Overview)
+    await s.move([ix - pw / 2 + pw * 8 / 72, 118], 160, { arc: 0 });   // straight up out of the plot: the reading stays on 17:00 until it leaves
+    await s.move(at('.vi-nav-b[data-go="overview"]', -10, 2), F(653) - F(566) - 160 - 70, { arc: .06 });
+    await s.until(t0, F(653) - 70);
+    await s.click(null, { hold: 70 });                     // frame 653: Overview
+    await s.move(OUT_END, F(714) - F(653) - 80, { arc: .06 });   // out of the window by frame 714: frames 732–749 are frame 0
+    s.cursor.hide();
+    await s.until(t0, F(750));
+  },
+});
+</script>
+</body>
+</html>
