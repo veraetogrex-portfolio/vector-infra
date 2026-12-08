@@ -1,6 +1,6 @@
 # VECTOR Infra
 
-**An interactive server monitoring dashboard: the fleet on a world map, the load of every host, traffic over the last 24 hours, and storage — capacity, volumes and snapshots.**
+**An interactive server monitoring dashboard: the fleet on a world map, the load of every host, traffic over the last 24 hours, storage — capacity, volumes and snapshots — and all of it linked by one filter.**
 
 ![VECTOR Infra preview](overview/preview.gif)
 
@@ -16,6 +16,7 @@ One app, one repo. Each folder is a working copy of the dashboard shell with one
 |---|---|---|
 | Fleet overview: region map, load matrix with the 70%+ filter, traffic chart | [vector-infra/overview](https://veraetogrex-portfolio.github.io/vector-infra/overview/) | [`overview/`](overview/) |
 | Storage: capacity map that switches between used and free space, volumes with a pool filter, snapshot calendar | [vector-infra/storage](https://veraetogrex-portfolio.github.io/vector-infra/storage/) | [`storage/`](storage/) |
+| Linked dashboards: one filter from a region on the map to its services, hosts, traffic, volumes and snapshots | [vector-infra/linked](https://veraetogrex-portfolio.github.io/vector-infra/linked/) | [`linked/`](linked/) |
 
 ## License
 
