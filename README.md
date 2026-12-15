@@ -17,6 +17,7 @@ One app, one repo. Each folder is a working copy of the dashboard shell with one
 | Fleet overview: region map, load matrix with the 70%+ filter, traffic chart | [vector-infra/overview](https://veraetogrex-portfolio.github.io/vector-infra/overview/) | [`overview/`](overview/) |
 | Storage: capacity map that switches between used and free space, volumes with a pool filter, snapshot calendar | [vector-infra/storage](https://veraetogrex-portfolio.github.io/vector-infra/storage/) | [`storage/`](storage/) |
 | Linked dashboards: one filter from a region on the map to its services, hosts, traffic, volumes and snapshots | [vector-infra/linked](https://veraetogrex-portfolio.github.io/vector-infra/linked/) | [`linked/`](linked/) |
+| Fleet, CPU & Alerts: High CPU dims 23 of 24 rack servers and leaves fra-web-03 at 94%, the CPU chart expands from 1 h to 24 h with the night low and the day peak, a Backup delayed alert opens its timeline | [vector-infra/fleet](https://veraetogrex-portfolio.github.io/vector-infra/fleet/) | [`fleet/`](fleet/) |
 
 ## License
 
